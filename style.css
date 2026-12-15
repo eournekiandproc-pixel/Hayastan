@@ -1,0 +1,669 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+:root {
+    --red: #c8323e;
+    --blue: #174a83;
+    --orange: #e5a23b;
+    --ink: #20242b;
+    --muted: #6c737d;
+    --cream: #f7f5f0
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 82px
+}
+
+body {
+    font-family: "Noto Sans Armenian", "Montserrat", sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.7
+}
+
+a {
+    text-decoration: none;
+    color: inherit
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto
+}
+
+.site-header {
+    height: 82px;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 3px 22px #1018280d
+}
+
+.header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    color: white;
+    font-weight: 800;
+    font-size: 21px
+}
+
+.brand-name {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px
+}
+
+.main-nav {
+    display: flex;
+    gap: 30px
+}
+
+.main-nav a {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4d535b;
+    transition: .2s
+}
+
+.main-nav a:hover {
+    color: var(--red)
+}
+
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 5px
+}
+
+.language-btn {
+    border: 1px solid #e6e6e6;
+    background: #fff;
+    border-radius: 20px;
+    padding: 7px 9px;
+    cursor: pointer;
+    font: 600 11px inherit;
+    color: #555;
+    transition: .2s
+}
+
+.language-btn.active,
+.language-btn:hover {
+    background: #fff2f2;
+    border-color: #e9b8bc;
+    color: var(--red)
+}
+
+.language-btn span {
+    margin-left: 2px
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 25px;
+    cursor: pointer
+}
+
+.hero {
+    height: 660px;
+    min-height: 560px;
+    position: relative;
+    color: white;
+    background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Armenia_Garni_landscape.jpg") center 48%/cover no-repeat;
+    display: flex;
+    align-items: center
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(12, 18, 28, .78), rgba(12, 18, 28, .24) 72%), linear-gradient(0deg, rgba(12, 18, 28, .35), transparent 40%)
+}
+
+.hero-content {
+    position: relative;
+    padding-bottom: 25px
+}
+
+.eyebrow,
+.section-kicker {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--orange);
+    margin-bottom: 18px
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6.3vw, 76px);
+    line-height: 1.18;
+    letter-spacing: 1px;
+    font-weight: 800;
+    max-width: 800px
+}
+
+.hero-text {
+    font-size: 16px;
+    max-width: 540px;
+    color: #f0f0f0;
+    margin: 23px 0 32px
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--red);
+    padding: 14px 22px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 800;
+    transition: .2s
+}
+
+.primary-btn:hover {
+    background: #a92330;
+    transform: translateY(-2px)
+}
+
+.primary-btn span {
+    font-size: 19px
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #eee
+}
+
+.scroll-mark {
+    font-size: 23px
+}
+
+.section {
+    padding: 105px 0
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center
+}
+
+.section-kicker {
+    color: var(--red);
+    margin-bottom: 15px
+}
+
+.intro h2,
+.section-heading h2,
+.culture h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.25;
+    margin-bottom: 24px;
+    font-weight: 800
+}
+
+.intro h2 em,
+.culture h2 em {
+    font-style: normal;
+    color: var(--red)
+}
+
+.intro-copy>p:not(.section-kicker),
+.culture-copy>p:not(.section-kicker) {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 16px
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 18px;
+    border-bottom: 1px solid #e6aeb2;
+    padding-bottom: 7px
+}
+
+.intro-image-wrap {
+    height: 440px;
+    position: relative
+}
+
+.intro-image-wrap>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.image-note {
+    position: absolute;
+    bottom: -20px;
+    left: -25px;
+    background: white;
+    box-shadow: 0 12px 35px #1018281a;
+    padding: 18px 23px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 250px
+}
+
+.image-note strong {
+    font-size: 34px;
+    color: var(--red)
+}
+
+.image-note span {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted)
+}
+
+.places {
+    background: var(--cream)
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 38px
+}
+
+.section-heading h2 {
+    margin: 0
+}
+
+.section-heading>p {
+    max-width: 390px;
+    color: var(--muted);
+    font-size: 13px
+}
+
+.place-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-rows: 260px 260px;
+    gap: 18px
+}
+
+.place-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 240px;
+    background: #333;
+    color: white
+}
+
+.place-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s
+}
+
+.place-card:hover img {
+    transform: scale(1.06)
+}
+
+.place-large {
+    grid-row: span 2
+}
+
+.card-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(8, 14, 22, .82), transparent 72%)
+}
+
+.place-info {
+    position: absolute;
+    bottom: 23px;
+    left: 24px;
+    right: 20px
+}
+
+.place-info>span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #f2c36f
+}
+
+.place-info h3 {
+    font-size: 22px;
+    margin: 5px 0
+}
+
+.place-info p {
+    font-size: 11px;
+    color: #e0e0e0
+}
+
+.culture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center
+}
+
+.culture-photo {
+    height: 500px
+}
+
+.culture-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.culture-points {
+    margin-top: 25px;
+    display: grid;
+    gap: 16px
+}
+
+.culture-points>div {
+    display: flex;
+    align-items: center;
+    gap: 15px
+}
+
+.culture-points span {
+    flex: 0 0 38px;
+    height: 38px;
+    border: 1px solid #e8c4c6;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--red);
+    font-weight: 800
+}
+
+.culture-points p {
+    font-size: 12px;
+    color: #555
+}
+
+.quote-section {
+    background: var(--blue);
+    color: white;
+    padding: 75px 0;
+    text-align: center
+}
+
+.quote-content {
+    max-width: 780px
+}
+
+.quote-mark {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    line-height: .8;
+    color: #e8b65c
+}
+
+.quote-content>p {
+    font-size: clamp(20px, 3vw, 30px);
+    line-height: 1.55;
+    font-weight: 600;
+    margin: 10px auto 20px
+}
+
+.quote-line {
+    display: block;
+    width: 42px;
+    height: 2px;
+    background: var(--orange);
+    margin: 0 auto 15px
+}
+
+.quote-content>span:last-child {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #d8e1ed
+}
+
+.site-footer {
+    background: #171c24;
+    color: white;
+    padding: 35px 0 20px
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    gap: 25px
+}
+
+.footer-brand .brand-name {
+    color: white
+}
+
+.footer-inner>p {
+    font-size: 11px;
+    color: #b8bec7
+}
+
+.footer-inner .author {
+    margin-left: auto;
+    color: #fff
+}
+
+.back-top {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    display: grid;
+    place-items: center
+}
+
+.credits {
+    border-top: 1px solid #343a43;
+    margin-top: 25px;
+    padding-top: 15px;
+    color: #8f98a5;
+    font-size: 10px
+}
+
+@media(max-width:900px) {
+    .main-nav {
+        gap: 14px
+    }
+
+    .main-nav a {
+        font-size: 11px
+    }
+
+    .intro-grid,
+    .culture-grid {
+        gap: 40px
+    }
+
+    .place-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 280px 230px 230px
+    }
+
+    .place-large {
+        grid-row: span 2
+    }
+}
+
+@media(max-width:700px) {
+    .site-header {
+        height: 72px
+    }
+
+    .header-inner {
+        gap: 10px
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 3
+    }
+
+    .language-switcher {
+        margin-left: auto
+    }
+
+    .language-btn {
+        padding: 6px 7px
+    }
+
+    .language-btn span {
+        display: none
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px 5%;
+        box-shadow: 0 12px 18px #10182812;
+        flex-direction: column;
+        gap: 17px
+    }
+
+    .main-nav.open {
+        display: flex
+    }
+
+    .main-nav a {
+        font-size: 13px
+    }
+
+    .hero {
+        height: 590px;
+        min-height: 500px;
+        background-position: 58% center
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 10vw, 55px)
+    }
+
+    .hero-text {
+        font-size: 14px
+    }
+
+    .section {
+        padding: 72px 0
+    }
+
+    .intro-grid,
+    .culture-grid {
+        grid-template-columns: 1fr;
+        gap: 45px
+    }
+
+    .intro-image-wrap {
+        height: 340px;
+        margin-left: 15px
+    }
+
+    .image-note {
+        left: -15px
+    }
+
+    .section-heading {
+        display: block
+    }
+
+    .section-heading>p {
+        margin-top: 16px
+    }
+
+    .place-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 260px)
+    }
+
+    .place-large {
+        grid-row: auto
+    }
+
+    .culture-photo {
+        height: 350px
+    }
+
+    .footer-inner {
+        flex-wrap: wrap;
+        gap: 15px
+    }
+
+    .footer-inner .author {
+        margin-left: 0;
+        width: 100%
+    }
+
+    .credits {
+        line-height: 1.7
+    }
+}
+
+@media(max-width:390px) {
+    .brand-name {
+        font-size: 12px;
+        letter-spacing: 1px
+    }
+
+    .brand-mark {
+        width: 33px;
+        height: 33px
+    }
+
+    .language-switcher {
+        gap: 2px
+    }
+
+    .language-btn {
+        padding: 6px
+    }
+
+    .hero-bottom {
+        font-size: 8px
+    }
+}
